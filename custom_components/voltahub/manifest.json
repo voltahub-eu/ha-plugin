@@ -1,0 +1,12 @@
+{
+  "domain": "voltahub",
+  "name": "Voltahub Agent",
+  "version": "0.1.0",
+  "codeowners": ["@voltahub-eu"],
+  "requirements": [],
+  "iot_class": "local_push",
+  "integration_type": "service",
+  "config_flow": true,
+  "documentation": "https://github.com/voltahub-eu/ha-plugin",
+  "issue_tracker": "https://github.com/voltahub-eu/ha-plugin/issues"
+}

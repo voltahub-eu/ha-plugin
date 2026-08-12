@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Voltahub Agent",
+        "description": "Paste the device token you created on the Voltahub platform (starts with vh_br_).",
+        "data": {
+          "agent_token": "Device token"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid token — check that you pasted the correct device token.",
+      "cannot_connect": "Could not connect to the Voltahub platform."
+    },
+    "abort": {
+      "already_configured": "This device is already linked."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Voltahub Agent — settings",
+        "data": {
+          "agent_token": "Device token"
+        }
+      },
+      "hosts": {
+        "title": "Device addresses",
+        "description": "No existing HA integration was found for these sub-integrations. Enter the local IP address."
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid token — check that you pasted the correct device token.",
+      "cannot_connect": "Could not connect to the Voltahub platform."
+    }
+  },
+  "issues": {
+    "invalid_token": {
+      "title": "Voltahub Agent: invalid token",
+      "description": "The device token was rejected by the platform ({error}). Renew the token on the Voltahub platform and paste it again in the integration settings."
+    },
+    "connection_lost": {
+      "title": "Voltahub Agent: connection lost for a long time",
+      "description": "There has been no connection to the Voltahub platform for more than 15 minutes, while {backlog} measurement(s) are waiting to be sent. Check your internet connection and the platform."
+    }
+  }
+}

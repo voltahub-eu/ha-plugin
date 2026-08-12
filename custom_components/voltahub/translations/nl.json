@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Voltahub Agent",
+        "description": "Plak het device-token dat je op het Voltahub-platform hebt aangemaakt (begint met vh_br_).",
+        "data": {
+          "agent_token": "Device-token"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ongeldig token — controleer of je het juiste device-token hebt geplakt.",
+      "cannot_connect": "Kon geen verbinding maken met het Voltahub-platform."
+    },
+    "abort": {
+      "already_configured": "Dit device is al gekoppeld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Voltahub Agent — instellingen",
+        "data": {
+          "agent_token": "Device-token"
+        }
+      },
+      "hosts": {
+        "title": "Apparaat-adressen",
+        "description": "Voor deze sub-integraties is geen bestaande HA-integratie gevonden. Vul het lokale IP-adres in."
+      }
+    },
+    "error": {
+      "invalid_token": "Ongeldig token — controleer of je het juiste device-token hebt geplakt.",
+      "cannot_connect": "Kon geen verbinding maken met het Voltahub-platform."
+    }
+  },
+  "issues": {
+    "invalid_token": {
+      "title": "Voltahub Agent: token ongeldig",
+      "description": "Het device-token wordt door het platform afgewezen ({error}). Vernieuw het token op het Voltahub-platform en plak het opnieuw bij de integratie-instellingen."
+    },
+    "connection_lost": {
+      "title": "Voltahub Agent: verbinding langdurig weg",
+      "description": "Er is al meer dan 15 minuten geen verbinding met het Voltahub-platform, terwijl er {backlog} meting(en) klaarstaan om te versturen. Controleer je internetverbinding en het platform."
+    }
+  }
+}
