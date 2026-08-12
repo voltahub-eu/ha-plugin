@@ -53,10 +53,22 @@ Use this repository's [issue tracker](https://github.com/voltahub-eu/ha-plugin/i
 ## Brand assets
 
 `icon.png` and `logo.png` at the repository root are shown by HACS for this
-custom repository. The canonical set of icon/logo assets (light + dark
-variants, all required sizes) lives in `brands-submission/custom_integrations/voltahub/`
-in the exact layout expected by the [home-assistant/brands](https://github.com/home-assistant/brands)
-repository — submit that folder's contents as a PR there once this
-integration is ready to drop the "custom repository" status in HACS and get
-its icon recognized by Home Assistant core itself. Regenerate all assets
-from the source logo files with `python scripts/generate_brand_assets.py`.
+custom repository.
+
+Home Assistant core itself shows the brand icon in the UI (Settings →
+Devices & services, the "select brand" picker, etc.) via a `brand/`
+subfolder bundled directly in the integration
+(`custom_components/voltahub/brand/`) — HA's `brands` component checks for
+this folder first, before falling back to the external
+[home-assistant/brands](https://github.com/home-assistant/brands) CDN (see
+`Integration.has_branding` in HA core's `loader.py`). This means the icon
+works locally without any public submission, as long as the running HA
+version supports this (relatively recent addition — check your HA version if
+the icon still doesn't show).
+
+The canonical source for all of this — repository-root `icon.png`/`logo.png`,
+the bundled `custom_components/voltahub/brand/` folder, and the
+`brands-submission/custom_integrations/voltahub/` folder (kept in the exact
+layout the `home-assistant/brands` repo expects, for whenever this
+integration is ready for that public PR) — is generated from the official
+logo files via `python scripts/generate_brand_assets.py`.

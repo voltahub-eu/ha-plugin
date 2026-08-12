@@ -68,5 +68,10 @@ if __name__ == "__main__":
     if not ICON_SRC.exists():
         print(f"Source logo folder not found: {SRC_DIR}", file=sys.stderr)
         sys.exit(1)
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent.parent / "brand-assets"
-    generate(target)
+    repo_root = Path(__file__).parent.parent
+    # Both targets must stay in sync: the brand/ folder is what HA core
+    # actually serves locally (see Integration.has_branding in HA's
+    # loader.py), the brands-submission/ folder is the payload for a future
+    # home-assistant/brands PR.
+    generate(repo_root / "custom_components" / "voltahub" / "brand")
+    generate(repo_root / "brands-submission" / "custom_integrations" / "voltahub")
