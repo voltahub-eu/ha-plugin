@@ -48,6 +48,13 @@ def _infer_class(metric: str) -> tuple[SensorDeviceClass | None, SensorStateClas
     return None, None, None
 
 
+_MANUFACTURER_BY_INTEGRATION_ID = {
+    "homewizard_p1": "HomeWizard",
+    "homewizard_water": "HomeWizard",
+    "enphase": "Enphase",
+}
+
+
 def _instance_device_info(coordinator: VoltahubAgentPollCoordinator) -> DeviceInfo:
     """Shared HA device per sub-integration instance (identifiers on
     customer_integration_id) — all sensors of the same link (metric
@@ -59,7 +66,7 @@ def _instance_device_info(coordinator: VoltahubAgentPollCoordinator) -> DeviceIn
     return DeviceInfo(
         identifiers={(DOMAIN, coordinator.customer_integration_id)},
         name=device_name,
-        manufacturer="HomeWizard",
+        manufacturer=_MANUFACTURER_BY_INTEGRATION_ID.get(coordinator.integration_id, "Voltahub"),
     )
 
 
