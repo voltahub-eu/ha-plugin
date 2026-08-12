@@ -1,5 +1,5 @@
-"""Diagnostics export for Voltahub Agent — Settings -> Devices & services ->
-Voltahub Agent -> three dots -> "Download diagnostics". Useful for
+"""Diagnostics export for Voltahub — Settings -> Devices & services ->
+Voltahub -> three dots -> "Download diagnostics". Useful for
 support/troubleshooting without anyone having to manually search through
 logs. The device token is never included; local IP addresses (host) are
 also redacted, in line with HA's diagnostics guidelines to not

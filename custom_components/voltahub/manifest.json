@@ -1,6 +1,6 @@
 {
   "domain": "voltahub",
-  "name": "Voltahub Agent",
+  "name": "Voltahub",
   "version": "0.1.0",
   "codeowners": ["@voltahub-eu"],
   "requirements": [],

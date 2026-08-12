@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" alt="Voltahub" width="360"></p>
 
-# Voltahub Agent — Home Assistant integration
+# Voltahub — Home Assistant integration
 
 This [Home Assistant](https://www.home-assistant.io/) custom integration connects your HA installation to the [Voltahub](https://voltahub.eu) platform. It forwards measurements from supported sub-integrations to the platform, either by following existing HA entities (`ha_entity`) or by polling a device locally itself (`device_poll`).
 
@@ -15,7 +15,7 @@ This [Home Assistant](https://www.home-assistant.io/) custom integration connect
 ### Via HACS (recommended)
 
 1. Add this repository as a [custom repository](https://hacs.xyz/docs/faq/custom_repositories/) in HACS: `voltahub-eu/ha-plugin`, category "Integration".
-2. Search for "Voltahub Agent" in HACS and install it.
+2. Search for "Voltahub" in HACS and install it.
 3. Restart Home Assistant.
 
 ### Manual
@@ -25,7 +25,7 @@ Copy `custom_components/voltahub` into the `custom_components` folder of your Ho
 ## Configuration
 
 1. Go to **Settings → Devices & services → Add integration**.
-2. Search for "Voltahub Agent".
+2. Search for "Voltahub".
 3. Paste the device token (starts with `vh_br_`) that you created on the Voltahub platform.
 
 Further configuration (which sub-integrations are active, poll interval, delivery interval) is managed centrally on the platform and pushed to the agent automatically — this does not happen in the HA UI itself. Only when a sub-integration is set to `device_poll` and the platform does not supply a host does the options flow ask for the local IP address.

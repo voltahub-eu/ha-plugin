@@ -1,4 +1,4 @@
-"""Config flow for Voltahub Agent. One step: paste and validate the token.
+"""Config flow for Voltahub. One step: paste and validate the token.
 No entity picker here — source_mode and (if applicable) entity_id arrive
 later via the platform-driven config push (see discovery.py /
 __init__.py::_apply_config). Only when the platform returns device_poll for
@@ -71,7 +71,7 @@ class VoltahubAgentConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(device_id)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
-                    title="Voltahub Agent",
+                    title="Voltahub",
                     data={CONF_AGENT_TOKEN: token, CONF_DEVICE_ID: device_id},
                 )
 

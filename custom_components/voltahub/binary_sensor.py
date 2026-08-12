@@ -17,7 +17,7 @@ from .ws_client import VoltahubAgentWsClient
 def agent_device_info(entry: ConfigEntry) -> DeviceInfo:
     """Shared with sensor.py/button.py — the device representing the agent
     itself (separate from the per-sub-integration devices in sensor.py).
-    Name deliberately "_Agent" instead of "Voltahub Agent" — HA sorts
+    Name deliberately "_Agent" instead of "Voltahub" — HA sorts
     devices on the integration page alphabetically by name and offers no
     other way to control the order; the leading underscore character sorts
     (under locale-aware sorting, as most UIs do) before letters, so this

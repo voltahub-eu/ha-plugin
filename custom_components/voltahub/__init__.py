@@ -1,4 +1,4 @@
-"""Voltahub Agent — setup. Builds the WS client and coordinators on setup,
+"""Voltahub — setup. Builds the WS client and coordinators on setup,
 cleans them up neatly on unload."""
 from __future__ import annotations
 
@@ -312,7 +312,7 @@ async def _apply_config_impl(hass: HomeAssistant, entry: ConfigEntry, entry_data
                     # One sub-integration failing on its first poll (e.g. a
                     # wrong password, or a temporarily unreachable Envoy)
                     # must not block the entire agent setup — otherwise the
-                    # whole "Voltahub Agent" integration ends up in a retry
+                    # whole "Voltahub" integration ends up in a retry
                     # loop, even for other, working links. The error remains
                     # visible via coord.last_error (see health_status(),
                     # forwarded to the platform UI).

@@ -399,7 +399,7 @@ def _known_pv_strings(coordinator: PvForecastCoordinator) -> dict[str, str]:
 def _pv_device_info(entry: ConfigEntry) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, f"{entry.entry_id}_pv")},
-        name="Voltahub Agent - Solar Forecast",
+        name="Voltahub - Solar Forecast",
         manufacturer="Voltahub",
     )
 
@@ -623,7 +623,7 @@ class VoltahubAgentPvStringSensor(CoordinatorEntity[PvForecastCoordinator], Sens
 # ---------------------------------------------------------------------------
 
 def _price_device_info(entry: ConfigEntry, commodity: str) -> DeviceInfo:
-    names = {"electricity": "Voltahub Agent - Electricity prices", "gas": "Voltahub Agent - Gas prices"}
+    names = {"electricity": "Voltahub - Electricity prices", "gas": "Voltahub - Gas prices"}
     return DeviceInfo(
         identifiers={(DOMAIN, f"{entry.entry_id}_price_{commodity}")},
         name=names[commodity],

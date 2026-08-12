@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Voltahub Agent",
+        "title": "Voltahub",
         "description": "Plak het device-token dat je op het Voltahub-platform hebt aangemaakt (begint met vh_br_).",
         "data": {
           "agent_token": "Device-token"
@@ -20,7 +20,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Voltahub Agent — instellingen",
+        "title": "Voltahub — instellingen",
         "data": {
           "agent_token": "Device-token"
         }
@@ -37,11 +37,11 @@
   },
   "issues": {
     "invalid_token": {
-      "title": "Voltahub Agent: token ongeldig",
+      "title": "Voltahub: token ongeldig",
       "description": "Het device-token wordt door het platform afgewezen ({error}). Vernieuw het token op het Voltahub-platform en plak het opnieuw bij de integratie-instellingen."
     },
     "connection_lost": {
-      "title": "Voltahub Agent: verbinding langdurig weg",
+      "title": "Voltahub: verbinding langdurig weg",
       "description": "Er is al meer dan 15 minuten geen verbinding met het Voltahub-platform, terwijl er {backlog} meting(en) klaarstaan om te versturen. Controleer je internetverbinding en het platform."
     }
   }
