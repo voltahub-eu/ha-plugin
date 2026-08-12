@@ -1,0 +1,88 @@
+"""Hulpfuncties voor de prijs-sensoren — zelfde soort afgeleide waarden als de
+officiële EnergyZero-integratie (huidig/volgend uur, percentage van de
+hoogste prijs, aantal kwartieren geprijsd op of onder het huidige niveau),
+maar berekend op onze eigen kwartier-/uurreeks i.p.v. hun losse
+EnergyPrices-object."""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+from homeassistant.util import dt as dt_util
+
+
+def _price_at(points: list[dict], field: str, target: datetime) -> float | None:
+    """Prijs uit `points` (elk met 'ts' + `field`) van het interval waarin
+    `target` valt — kwartier voor stroom, uur voor gas, dus simpelweg het
+    laatste punt met ts <= target."""
+    target = dt_util.as_utc(target)
+    best = None
+    for p in points:
+        ts = dt_util.parse_datetime(p["ts"])
+        if ts is None or ts > target:
+            continue
+        if best is None or ts > dt_util.parse_datetime(best["ts"]):
+            best = p
+    return best.get(field) if best else None
+
+
+def current_price(points: list[dict], field: str) -> float | None:
+    return _price_at(points, field, dt_util.utcnow())
+
+
+def next_price(points: list[dict], field: str, interval_minutes: int) -> float | None:
+    return _price_at(points, field, dt_util.utcnow() + timedelta(minutes=interval_minutes))
+
+
+def previous_price(points: list[dict], field: str, interval_minutes: int) -> float | None:
+    return _price_at(points, field, dt_util.utcnow() - timedelta(minutes=interval_minutes))
+
+
+def pct_of_max(current: float | None, highest: float | None) -> float | None:
+    if current is None or not highest:
+        return None
+    return round((current / highest) * 100, 2)
+
+
+def intervals_priced_equal_or_lower(points: list[dict], field: str, current: float | None) -> int | None:
+    """Aantal intervallen (kwartieren bij stroom, uren bij gas) in de reeks
+    met een prijs <= de huidige — 0 als de huidige het duurste moment is."""
+    if current is None:
+        return None
+    return sum(1 for p in points if p.get(field) is not None and p[field] <= current)
+
+
+def day_by_date(commodity_data: dict | None, target_date: str) -> dict | None:
+    if not commodity_data:
+        return None
+    for d in commodity_data.get("days", []):
+        if d["date"] == target_date:
+            return d
+    return None
+
+
+def future_points(today_day: dict | None, tomorrow_day: dict | None) -> list[dict]:
+    """Punten van nu tot het einde van de bekende data (rest van vandaag +
+    morgen, als die al bekend is) — voor 'eerstvolgende laagste/hoogste
+    prijs'-sensoren die niet aan de kalenderdag 'vandaag' gebonden zijn."""
+    now = dt_util.utcnow()
+    points = [p for p in (today_day or {}).get("prices", []) if (dt_util.parse_datetime(p["ts"]) or now) >= now]
+    points += (tomorrow_day or {}).get("prices", [])
+    return points
+
+
+def day_stats(points: list[dict], field: str) -> dict:
+    """Gemiddelde/laagste/hoogste (+tijdstip) voor één prijsveld — altijd
+    client-side berekend (i.p.v. de door de backend voorberekende
+    purchase_-stats te gebruiken, die alleen voor 'kaal' bestaan) zodat
+    kaal én all-in op dezelfde manier behandeld worden."""
+    vals = [(p["ts"], p[field]) for p in points if p.get(field) is not None]
+    if not vals:
+        return {"average": None, "lowest": None, "lowest_ts": None, "highest": None, "highest_ts": None}
+    values = [v for _, v in vals]
+    lowest_ts, lowest = min(vals, key=lambda x: x[1])
+    highest_ts, highest = max(vals, key=lambda x: x[1])
+    return {
+        "average": round(sum(values) / len(values), 5),
+        "lowest": round(lowest, 5), "lowest_ts": lowest_ts,
+        "highest": round(highest, 5), "highest_ts": highest_ts,
+    }
