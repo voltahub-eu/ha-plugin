@@ -4,6 +4,14 @@ All notable changes to this integration are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-08-13
+
+### Changed
+- The "All-in prices" switch now lives on the Electricity prices device
+  instead of the agent-wide `_Agent` device — it's a price-display setting,
+  not an agent setting. It still affects gas-price sensors too (there is
+  only one variant setting shared between both commodities).
+
 ## [0.2.1] - 2026-08-13
 
 No functional changes — release used to verify the HACS/HA update-detection

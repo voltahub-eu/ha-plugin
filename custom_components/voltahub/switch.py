@@ -11,9 +11,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .binary_sensor import agent_device_info
 from .const import DOMAIN
 from .price_forecast import PriceCoordinator
+from .sensor import _price_device_info
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -30,7 +30,11 @@ class VoltahubAgentPriceVariantSwitch(SwitchEntity, RestoreEntity):
     def __init__(self, coordinator: PriceCoordinator, entry: ConfigEntry) -> None:
         self._coordinator = coordinator
         self._attr_unique_id = f"{entry.entry_id}_price_variant_all_in"
-        self._attr_device_info = agent_device_info(entry)
+        # Lives on the electricity-prices device rather than the agent-wide
+        # device — it's a price-display setting, not an agent setting, even
+        # though it also affects the gas-price sensors (there's only one
+        # variant setting for both commodities, see PriceCoordinator.variant).
+        self._attr_device_info = _price_device_info(entry, "electricity")
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
