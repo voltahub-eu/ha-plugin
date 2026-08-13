@@ -12,8 +12,10 @@ This custom integration connects your Home Assistant installation to Voltahub. I
 
 ## Supported sources
 
-- **Local device polling** — for meters that don't have a Home Assistant integration of their own, e.g. HomeWizard P1 and HomeWizard Water meters.
-- **Existing Home Assistant integrations** — for devices HA already supports natively, e.g. solar inverters via HA's own Enphase Envoy integration. No separate collector needed; the plugin simply follows the entities that integration already creates.
+- **Local device polling** — for meters that don't have a Home Assistant integration of their own, the agent connects to the device directly over your local network at a regular interval and reads its measurements itself.
+- **Existing Home Assistant integrations** — for devices HA already supports natively, the plugin simply follows the entities that integration already creates, without a separate collector.
+
+Either way, only the sub-integrations you've activated for your home on the Voltahub platform are synced — nothing is read or sent for anything you haven't enabled there.
 
 ## Installation
 
