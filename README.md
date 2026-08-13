@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.png" alt="Voltahub" width="360"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/voltahub-eu/ha-plugin/main/logo.png" alt="Voltahub" width="360"></p>
 
 # Voltahub — Home Assistant integration
 
