@@ -31,10 +31,14 @@ jobs:
           category: integration
 
   version-check:
-    # Guards against forgetting to bump manifest.json's version: fails if the
-    # integration's source changed but the version isn't newer than the
-    # latest released tag. Only meaningful once at least one vX.Y.Z tag
-    # exists, so it's a no-op before the first release.
+    # Guards against forgetting to bump manifest.json's version: fails if
+    # this push changed the integration's source without bumping the
+    # version relative to the commit before the push. Compares against the
+    # previous commit, not the latest release tag — comparing against tags
+    # breaks the moment a tag is created on the same commit as the version
+    # bump itself (version == latest tag is then "not newer", a false
+    # failure on every release).
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,23 +48,31 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install packaging
-      - name: Compare manifest version against latest tag
+      - name: Compare manifest version against the previous commit
+        env:
+          BASE_SHA: ${{ github.event.before }}
         run: |
-          latest_tag=$(git tag --list 'v*' --sort=-v:refname | head -1)
-          if [ -z "$latest_tag" ]; then
-            echo "No tags yet — skipping (first release)."
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE_SHA" 2>/dev/null; then
+            echo "No usable previous commit (e.g. first commit on the branch) — skipping."
             exit 0
           fi
-          latest_version="${latest_tag#v}"
-          manifest_version=$(python -c "import json; print(json.load(open('custom_components/voltahub/manifest.json'))['version'])")
-          echo "Latest tag: $latest_version — manifest.json: $manifest_version"
+
+          changed=$(git diff --name-only "$BASE_SHA" HEAD -- custom_components/voltahub | grep -v '^custom_components/voltahub/manifest\.json$' || true)
+          if [ -z "$changed" ]; then
+            echo "No integration source changes in this push — skipping."
+            exit 0
+          fi
+
+          base_version=$(git show "$BASE_SHA:custom_components/voltahub/manifest.json" 2>/dev/null | python -c "import json,sys; print(json.load(sys.stdin)['version'])" 2>/dev/null || echo "0.0.0")
+          head_version=$(python -c "import json; print(json.load(open('custom_components/voltahub/manifest.json'))['version'])")
+          echo "Previous: $base_version — now: $head_version"
           python -c "
           from packaging.version import Version
           import sys
-          latest = Version('$latest_version')
-          current = Version('$manifest_version')
-          if current <= latest:
-              print(f'::error::manifest.json version ({current}) is not newer than the latest release ({latest}). Bump custom_components/voltahub/manifest.json before merging.')
+          base = Version('$base_version')
+          head = Version('$head_version')
+          if head <= base:
+              print(f'::error::custom_components/voltahub changed but manifest.json version ({head}) was not bumped past {base}.')
               sys.exit(1)
-          print('OK: manifest version is newer than the latest release.')
+          print('OK: version was bumped.')
           "

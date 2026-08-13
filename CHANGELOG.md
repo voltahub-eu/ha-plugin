@@ -4,6 +4,24 @@ All notable changes to this integration are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.3] - 2026-08-13
+
+### Fixed
+- CI's `version-check` job was comparing `manifest.json`'s version against
+  the latest git tag, which broke on every release once a tag landed on
+  the same commit as the version bump (version == latest tag registered as
+  "not newer", a false failure). Now compares against the previous commit
+  instead.
+- `hassfest` failed because `history_sync.py` uses
+  `homeassistant.components.recorder` without declaring it — added
+  `"after_dependencies": ["recorder"]` to `manifest.json`.
+- `hacs` validation failed on a missing `LICENSE` file — added (MIT).
+
+### Note
+- `hacs` validation also flags a missing repository description and topics
+  — those are GitHub repository settings, not files, and need to be set
+  manually via github.com/voltahub-eu/ha-plugin → About → gear icon.
+
 ## [0.2.2] - 2026-08-13
 
 ### Changed
