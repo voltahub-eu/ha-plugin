@@ -29,3 +29,38 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+
+  version-check:
+    # Guards against forgetting to bump manifest.json's version: fails if the
+    # integration's source changed but the version isn't newer than the
+    # latest released tag. Only meaningful once at least one vX.Y.Z tag
+    # exists, so it's a no-op before the first release.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install packaging
+      - name: Compare manifest version against latest tag
+        run: |
+          latest_tag=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          if [ -z "$latest_tag" ]; then
+            echo "No tags yet — skipping (first release)."
+            exit 0
+          fi
+          latest_version="${latest_tag#v}"
+          manifest_version=$(python -c "import json; print(json.load(open('custom_components/voltahub/manifest.json'))['version'])")
+          echo "Latest tag: $latest_version — manifest.json: $manifest_version"
+          python -c "
+          from packaging.version import Version
+          import sys
+          latest = Version('$latest_version')
+          current = Version('$manifest_version')
+          if current <= latest:
+              print(f'::error::manifest.json version ({current}) is not newer than the latest release ({latest}). Bump custom_components/voltahub/manifest.json before merging.')
+              sys.exit(1)
+          print('OK: manifest version is newer than the latest release.')
+          "
