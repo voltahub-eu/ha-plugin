@@ -4,6 +4,11 @@ All notable changes to this integration are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-08-13
+
+No functional changes — release used to verify the HACS/HA update-detection
+flow end-to-end after setting up version management.
+
 ## [0.2.0] - 2026-08-13
 
 ### Changed
