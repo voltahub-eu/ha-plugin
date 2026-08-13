@@ -4,6 +4,12 @@ All notable changes to this integration are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] - 2026-08-13
+
+### Fixed
+- `hassfest` failed on manifest key ordering ("domain, name, then
+  alphabetical order") — reordered `manifest.json`'s keys accordingly.
+
 ## [0.2.3] - 2026-08-13
 
 ### Fixed

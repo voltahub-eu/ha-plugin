@@ -1,13 +1,13 @@
 {
   "domain": "voltahub",
   "name": "Voltahub",
-  "version": "0.2.3",
-  "codeowners": ["@voltahub-eu"],
   "after_dependencies": ["recorder"],
-  "requirements": [],
-  "iot_class": "local_push",
-  "integration_type": "service",
+  "codeowners": ["@voltahub-eu"],
   "config_flow": true,
   "documentation": "https://github.com/voltahub-eu/ha-plugin",
-  "issue_tracker": "https://github.com/voltahub-eu/ha-plugin/issues"
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/voltahub-eu/ha-plugin/issues",
+  "requirements": [],
+  "version": "0.2.4"
 }
