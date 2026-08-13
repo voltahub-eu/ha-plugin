@@ -48,25 +48,24 @@ def _infer_class(metric: str) -> tuple[SensorDeviceClass | None, SensorStateClas
     return None, None, None
 
 
-_MANUFACTURER_BY_INTEGRATION_ID = {
-    "homewizard_p1": "HomeWizard",
-    "homewizard_water": "HomeWizard",
-    "enphase": "Enphase",
-}
-
-
 def _instance_device_info(coordinator: VoltahubAgentPollCoordinator) -> DeviceInfo:
     """Shared HA device per sub-integration instance (identifiers on
     customer_integration_id) — all sensors of the same link (metric
     sensors, status sensor, queue/count/last-reading) are grouped this way
-    under a single device, regardless of source mode."""
+    under a single device, regardless of source mode.
+
+    Manufacturer is deliberately always "Voltahub", never the underlying
+    hardware brand (HomeWizard, Enphase, ...) — this integration is a
+    Voltahub product, and showing a third-party brand name here could be
+    read as claiming an affiliation with that manufacturer that doesn't
+    exist."""
     device_name = coordinator.integration_name
     if coordinator.instance_label and coordinator.instance_label != device_name:
         device_name = f"{device_name} ({coordinator.instance_label})"
     return DeviceInfo(
         identifiers={(DOMAIN, coordinator.customer_integration_id)},
         name=device_name,
-        manufacturer=_MANUFACTURER_BY_INTEGRATION_ID.get(coordinator.integration_id, "Voltahub"),
+        manufacturer="Voltahub",
     )
 
 
